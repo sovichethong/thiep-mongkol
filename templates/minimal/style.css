@@ -1,0 +1,73 @@
+/* Jasmine Modern — full-photo cover, clean editorial layout, thin lines */
+:root, [data-theme="ivory"] {
+  --bg: #f7f5f0; --paper: #f7f5f0; --paper-2: #f7f5f0;
+  --ink: #1f1d1a; --ink-soft: #6f6a62; --accent: #1f1d1a; --on-accent: #f7f5f0;
+  --gold: #a88d5c; --line: rgb(31 29 26 / .14); --glow: #e9e1d2;
+  --tint: #fffdf9; --field: #fffdf9; --field-ink: #1f1d1a; --glass: rgb(247 245 240 / .85);
+  --gold-rgb: 31 29 26; --line-rgb: 168 141 92; --ink-rgb: 31 29 26; --inkm-rgb: 111 106 98; --shade-rgb: 168 141 92;
+}
+[data-theme="noir"] {
+  --bg: #151412; --paper: #151412; --paper-2: #151412;
+  --ink: #efe9dd; --ink-soft: #a39c8f; --accent: #efe9dd; --on-accent: #151412;
+  --gold: #c9ad7a; --line: rgb(239 233 221 / .16); --glow: #2a2621;
+  --tint: #1e1c19; --field: #1e1c19; --field-ink: #efe9dd; --glass: rgb(21 20 18 / .85);
+  --gold-rgb: 239 233 221; --line-rgb: 201 173 122; --ink-rgb: 239 233 221; --inkm-rgb: 163 156 143; --shade-rgb: 201 173 122;
+}
+
+/* Modern Khmer: Noto Serif Khmer bold for titles instead of Moul */
+.t-moul { font-family: 'Noto Serif Khmer', 'Kantumruy Pro', serif; font-weight: 700; line-height: 1.8; color: var(--ink); }
+html[lang="en"] .t-moul { font-family: 'Cormorant Garamond', serif; font-weight: 500; }
+.sec-title { font: 700 21px/1.8 'Noto Serif Khmer', serif; color: var(--ink); }
+html[lang="en"] .sec-title { font: 500 34px/1.15 'Cormorant Garamond', serif; letter-spacing: -.01em; }
+.eyebrow { font: 600 10.5px/1.4 'Kantumruy Pro', sans-serif; letter-spacing: .28em; color: var(--gold); margin-bottom: 8px; }
+.rule { display: block; width: 28px; height: 1px; margin: 14px auto 22px; background: var(--gold); }
+
+main { gap: 0; padding: 0 22px; }
+.sheet { padding: 56px 0 52px; background: transparent; border-top: 1px solid var(--line); }
+.hero { border-top: 0; padding-top: 0; }
+.btn { border-radius: 2px; letter-spacing: .02em; }
+html[lang="en"] .btn { text-transform: uppercase; font-size: 12px; letter-spacing: .1em; }
+.btn-ghost { background: transparent; border-color: var(--ink); color: var(--ink); }
+.facts > div, .cd-box, .wish, .done-box, .pg-main .pg-text, .chip, .map-box, .portrait-frame, .cal, .input, .choice span { border-radius: 2px; }
+.g-tile { border-radius: 0; }
+.portrait-frame { padding: 0; border: 0; background: none; }
+.portrait-oval { border-radius: 160px 160px 0 0; }
+.mono { font-size: 26px; }
+.cal { box-shadow: none; }
+.cal-d { font-weight: 500; }
+.k-nav-btn.first { background: var(--ink); }
+.lang-pill { border-radius: 2px; } .lang-pill button { border-radius: 2px; }
+.k-nav-bar { border-radius: 4px; } .k-nav-btn, .music-fab { border-radius: 2px; }
+.hero-names, .ft-names { font-weight: 400; letter-spacing: -.01em; }
+.ft-angkor { display: none; }
+footer { padding-top: 48px; border-top: 1px solid var(--line); }
+
+/* Hero: full-width photo, no frame */
+.hero-photo { margin: 0 -22px; aspect-ratio: 4 / 5; }
+
+/* ---------- Cover: full-bleed photo, names bottom-left ---------- */
+#gate { background: #111; color: #fff; }
+.cv-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 57% 30%; animation: cvZoom 14s ease-out both; }
+@keyframes cvZoom { from { transform: scale(1.08); } to { transform: none; } }
+.cv-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / .78) 0%, rgb(0 0 0 / .35) 45%, rgb(0 0 0 / .05) 70%, rgb(0 0 0 / .25) 100%); }
+#petals .petal { color: #fff; opacity: .5; }
+#gate.gates-open { opacity: 1; transform: translateY(-100%); }
+.cv-body { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 0 28px max(36px, env(safe-area-inset-bottom)); text-align: left; }
+.cv-title { font: 500 13px/1.8 'Kantumruy Pro', sans-serif; color: rgb(255 255 255 / .85); }
+html[lang="en"] .cv-title { letter-spacing: .3em; text-transform: uppercase; font-size: 11px; }
+.cv-names { margin: 6px 0 0; font: 400 56px/.98 'Cormorant Garamond', Georgia, serif; letter-spacing: -.01em; color: #fff; }
+.cv-names em { font-style: italic; color: #e8d3a8; }
+#gate .cv-date { margin-top: 14px; color: rgb(255 255 255 / .8); }
+.cv-guest { margin-top: 22px; padding-top: 16px; border-top: 1px solid rgb(255 255 255 / .3); }
+.cv-guest .guest-label { font: 400 13px/1.7 'Noto Serif Khmer', 'Kantumruy Pro', serif; color: rgb(255 255 255 / .75); }
+html[lang="en"] .cv-guest .guest-label { font: italic 500 16px/1.4 'Cormorant Garamond', serif; }
+.cv-guest .plaque-name { color: #fff; }
+.cv-guest .ask-name { justify-content: flex-start; }
+.open-btn { margin-top: 22px; padding: 12px 22px; background: #fff; color: #1f1d1a; border: 1px solid #fff; }
+.open-btn svg { transition: transform .3s; }
+.open-btn:hover svg, .open-btn.opening svg { transform: translateX(4px); }
+@media (max-height: 700px) {
+  .cv-names { font-size: 44px; }
+  .cv-guest { margin-top: 14px; padding-top: 10px; }
+  .open-btn { margin-top: 14px; }
+}

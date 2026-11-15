@@ -1,0 +1,157 @@
+/* Angkor Royal — crimson & gold, temple-gate doors, kbach corners, gold foil */
+:root, [data-theme="crimson"] {
+  --bg-outer: #2b070d; --bg-gate: #4a0d17; --card-1: #6e1523; --card-2: #58101b;
+  --gold-rgb: 244 215 140; --line-rgb: 224 188 104; --ink-rgb: 249 232 190; --inkm-rgb: 229 201 141; --shade-rgb: 0 0 0;
+  --tint: rgb(0 0 0 / .18);
+}
+[data-theme="emerald"] {
+  --bg-outer: #122117; --bg-gate: #192e20; --card-1: #203b29; --card-2: #182e20;
+  --gold-rgb: 244 215 140; --line-rgb: 214 178 94; --ink-rgb: 247 231 190; --inkm-rgb: 216 195 146; --shade-rgb: 0 0 0;
+  --tint: rgb(0 0 0 / .18);
+}
+[data-theme="ivory"] {
+  --bg-outer: #261f16; --bg-gate: #33291c; --card-1: #fbf5e6; --card-2: #f3e8ce;
+  --gold-rgb: 124 84 20; --line-rgb: 184 140 58; --ink-rgb: 59 42 20; --inkm-rgb: 110 85 52; --shade-rgb: 150 110 40;
+  --tint: rgb(150 110 40 / .1);
+}
+:root, [data-theme] {
+  --bg: var(--bg-outer); --paper: var(--card-2); --paper-2: var(--card-2);
+  --ink: rgb(var(--ink-rgb)); --ink-soft: rgb(var(--inkm-rgb)); --accent: rgb(var(--gold-rgb)); --on-accent: #2b070d;
+  --gold: #e0bc68; --line: rgb(var(--line-rgb) / .6); --glow: #a01f33;
+  --field: #fffdf9; --field-ink: #2c2418; --glass: color-mix(in srgb, var(--card-2) 80%, transparent);
+}
+
+/* Typography from the printed card */
+.font-khmer-moul { font-family: 'Moul', 'Noto Serif Khmer', serif; font-weight: 400; line-height: 2; color: rgb(var(--gold-rgb)); padding-block: .12em; }
+.font-khmer-title { color: rgb(var(--gold-rgb)); padding-block: .08em; }
+.font-khmer-formal { font-family: 'Noto Serif Khmer', 'Kantumruy Pro', serif; font-weight: 400; line-height: 1.95; }
+.font-khmer-formal.text-sm { font-size: 15px; }
+.font-en-cinzel { font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif; letter-spacing: .16em; }
+html[lang="en"] .font-khmer-moul  { font-family: 'Cinzel', 'Moul', serif; font-weight: 600; letter-spacing: .05em; line-height: 1.6; }
+html[lang="en"] .font-khmer-title { font-family: 'Cinzel', 'Noto Serif Khmer', serif; font-weight: 600; letter-spacing: .06em; line-height: 1.5; }
+html[lang="en"] .t-moul { font-family: 'Cinzel', 'Moul', serif; letter-spacing: .04em; }
+[data-theme="crimson"] .t-moul, [data-theme="emerald"] .t-moul { text-shadow: 0 1px 3px rgba(0,0,0,.35); }
+.sec-title { font-size: 20px; }
+html[lang="en"] .sec-title { font-size: 21px; }
+.eyebrow { font-family: 'Cinzel', serif; font-size: 10.5px; letter-spacing: .24em; color: rgb(var(--gold-rgb) / .9); }
+.eyebrow:empty { display: none; }
+
+/* Cards: double gold edge, paper grain, kbach corners */
+body { background: var(--bg-outer); }
+.page { box-shadow: 0 0 80px rgba(0,0,0,.85); border-inline: 1px solid rgb(224 188 104 / .3); min-height: 100vh; }
+.sheet, .royal-card {
+  background: linear-gradient(165deg, var(--card-1) 0%, var(--card-2) 100%); border: 1.5px solid rgb(var(--line-rgb)); border-radius: 8px;
+  box-shadow: 0 14px 36px -10px rgba(0,0,0,.55), inset 0 0 0 4px var(--card-1), inset 0 0 0 5.2px rgb(var(--line-rgb));
+}
+.sheet { padding: 2.75rem 1.75rem; }
+.sheet::after, .royal-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: .16; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27180%27%20height%3D%27180%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.85%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27/%3E%3CfeColorMatrix%20values%3D%270%200%200%200%200%20%200%200%200%200%200%20%200%200%200%200%200%20%200%200%200%20.6%200%27/%3E%3C/filter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23n%29%27/%3E%3C/svg%3E"); }
+.royal-card { position: relative; }
+.corner { position: absolute; width: 38px; height: 38px; color: rgb(var(--line-rgb)); pointer-events: none; z-index: 2; }
+.corner.tl { top: 9px; left: 9px; } .corner.tr { top: 9px; right: 9px; transform: scaleX(-1); }
+.corner.bl { bottom: 9px; left: 9px; transform: scaleY(-1); } .corner.br { bottom: 9px; right: 9px; transform: scale(-1,-1); }
+.k-crest { display: block; width: 96px; height: 44px; margin: 0 auto 2px; color: rgb(var(--gold-rgb)); }
+.k-div   { display: block; width: 190px; height: 25px; margin: 4px auto 14px; color: rgb(var(--line-rgb)); }
+.k-crown { display: block; width: 86px; height: 39px; margin: 0 auto -12px; position: relative; z-index: 3; color: rgb(var(--gold-rgb)); filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
+.k-lattice { background: rgb(var(--line-rgb)); pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2764%27%20height%3D%2764%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%27.8%27%3E%3Cpath%20d%3D%27M0%2C32%20L32%2C0%20L64%2C32%20L32%2C64Z%27/%3E%3Cpath%20d%3D%27M16%2C32%20C16%2C24%2024%2C16%2032%2C16%20C40%2C16%2048%2C24%2048%2C32%20C48%2C40%2040%2C48%2032%2C48%20C24%2C48%2016%2C40%2016%2C32Z%27%20stroke-dasharray%3D%271.5%202.5%27/%3E%3C/g%3E%3Cg%3E%3Ccircle%20cx%3D%270%27%20cy%3D%270%27%20r%3D%272.4%27/%3E%3Ccircle%20cx%3D%2764%27%20cy%3D%270%27%20r%3D%272.4%27/%3E%3Ccircle%20cx%3D%270%27%20cy%3D%2764%27%20r%3D%272.4%27/%3E%3Ccircle%20cx%3D%2764%27%20cy%3D%2764%27%20r%3D%272.4%27/%3E%3C/g%3E%3C/svg%3E") repeat;
+          mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2764%27%20height%3D%2764%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%27.8%27%3E%3Cpath%20d%3D%27M0%2C32%20L32%2C0%20L64%2C32%20L32%2C64Z%27/%3E%3Cpath%20d%3D%27M16%2C32%20C16%2C24%2024%2C16%2032%2C16%20C40%2C16%2048%2C24%2048%2C32%20C48%2C40%2040%2C48%2032%2C48%20C24%2C48%2016%2C40%2016%2C32Z%27%20stroke-dasharray%3D%271.5%202.5%27/%3E%3C/g%3E%3Cg%3E%3Ccircle%20cx%3D%270%27%20cy%3D%270%27%20r%3D%272.4%27/%3E%3Ccircle%20cx%3D%2764%27%20cy%3D%270%27%20r%3D%272.4%27/%3E%3Ccircle%20cx%3D%270%27%20cy%3D%2764%27%20r%3D%272.4%27/%3E%3Ccircle%20cx%3D%2764%27%20cy%3D%2764%27%20r%3D%272.4%27/%3E%3C/g%3E%3C/svg%3E") repeat; }
+
+/* Gold foil lettering */
+.foil {
+  background-image: linear-gradient(180deg, #fff4c8 0%, #f4d78c 28%, #c9993a 58%, #f7df9a 82%, #b5842a 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent !important; text-shadow: none !important; filter: drop-shadow(0 1px 1.2px rgba(0,0,0,.45));
+}
+[data-theme="ivory"] .sheet .foil, [data-theme="ivory"] .royal-card .foil { background-image: linear-gradient(180deg, #b0822f 0%, #7c5414 45%, #a87a2a 75%, #5e3d0b 100%); filter: none; }
+.foil.shimmer {
+  background-image: linear-gradient(105deg, transparent 42%, rgba(255,250,225,.85) 50%, transparent 58%), linear-gradient(180deg, #fff4c8 0%, #f4d78c 28%, #c9993a 58%, #f7df9a 82%, #b5842a 100%);
+  background-size: 260% 100%, 100% 100%; background-repeat: no-repeat; animation: sheen 5.5s ease-in-out 2.6s infinite;
+}
+@keyframes sheen { 0% { background-position: 130% 0, 0 0; } 45%, 100% { background-position: -40% 0, 0 0; } }
+.hero-names, .ft-names { font-family: 'Pinyon Script', 'Cormorant Garamond', cursive; font-weight: 400; font-size: 38px; white-space: nowrap; padding: .1em .3em .18em;
+  background-image: linear-gradient(180deg, #fff4c8 0%, #f4d78c 28%, #c9993a 58%, #f7df9a 82%, #b5842a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-names em, .ft-names em { color: transparent; font-style: normal; }
+footer .ft-angkor { color: #e0bc68; opacity: .6; }
+footer .ft-thanks, footer .cv-date { color: #e5c98d; }
+
+/* Buttons */
+.btn-solid { background: linear-gradient(180deg, #f3d88c 0%, #c89b3c 55%, #9e7220 100%); color: #2b070d; border: 1px solid #fae6ad; font-weight: 600;
+             box-shadow: 0 4px 15px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.55); border-radius: 6px; }
+.btn-ghost { border-color: rgb(var(--line-rgb)); border-radius: 6px; }
+.gold-foil-btn { background: linear-gradient(180deg, #f3d88c 0%, #c89b3c 55%, #9e7220 100%); color: #2b070d; border: 1px solid #fae6ad; }
+.gold-outline-btn { background: rgb(var(--shade-rgb) / .18); color: rgb(var(--gold-rgb)); border: 1px solid rgb(var(--line-rgb)); }
+.choice span, .input, .k-nav-bar, .music-fab, .lang-pill { border-color: rgb(var(--line-rgb) / .7); }
+.choice input:checked + span, .k-nav-btn.first,
+html[lang="km"] .lang-pill [data-l="km"], html[lang="en"] .lang-pill [data-l="en"] { background: linear-gradient(180deg, #f3d88c, #c89b3c); color: #2b070d; }
+.pg-badge, .cal-m { background: linear-gradient(180deg, #f3d88c, #c89b3c); color: #2b070d; }
+
+/* Hero: full-width photo on top of the card */
+.hero { padding: 0 0 24px; overflow: hidden; }
+.hero > :not(.hero-photo) { margin-inline: 20px; position: relative; }
+.hero-photo { aspect-ratio: auto; height: 21rem; }
+.hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--card-1), transparent 45%); }
+.hero-names { margin-top: -58px; z-index: 1; }
+
+/* Portraits: gold oval with a crest */
+.portrait-frame { padding: 0; border: 0; background: none; }
+.portrait-oval { padding: 5px; background: linear-gradient(135deg, #f7e2a4 0%, #b88728 50%, #f0d384 100%); box-shadow: 0 10px 26px -6px rgba(0,0,0,.55), inset 0 0 0 1.5px #fff8e7; }
+.portrait-oval img { border-radius: 999px; }
+.mono { width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid rgb(var(--line-rgb));
+        background: rgb(0 0 0 / .2); font: 400 15px/1 'Moul', serif; color: rgb(var(--gold-rgb)); }
+html[lang="en"] .mono { font: 600 14px/1 'Cinzel', serif; }
+.cal { background: var(--card-1); }
+.cal-d { color: rgb(var(--gold-rgb)); }
+.lb-caption { font-family: 'Pinyon Script', cursive; font-style: normal; font-size: 30px; color: #f4d78c; }
+
+/* ---------- Cover: temple doors ---------- */
+#gate { background: var(--bg-gate); }
+#gate.gates-open { opacity: 1; transform: none; }
+#gate.opacity-0 { opacity: 0; }
+#petals .petal { color: #f4d78c; opacity: .55; }
+.gate-shade { background: linear-gradient(to bottom, color-mix(in srgb, var(--bg-gate) 90%, transparent), color-mix(in srgb, var(--bg-gate) 70%, transparent), color-mix(in srgb, var(--bg-gate) 96%, transparent)); }
+.gate-leaf { background: linear-gradient(135deg, color-mix(in srgb, var(--bg-gate) 70%, #a01f33 30%), var(--bg-gate)); border: 1px solid rgb(var(--line-rgb) / .65); }
+[data-theme="emerald"] .gate-leaf { background: linear-gradient(135deg, #2a4d36, var(--bg-gate)); }
+[data-theme="ivory"] .gate-leaf { background: linear-gradient(135deg, #4a3b25, var(--bg-gate)); }
+.gate-perspective { perspective: 1500px; }
+.gate-leaf-left  { transform-origin: left center;  transition: transform 1.5s cubic-bezier(.22,1,.36,1), opacity 1.15s ease; }
+.gate-leaf-right { transform-origin: right center; transition: transform 1.5s cubic-bezier(.22,1,.36,1), opacity 1.15s ease; }
+.gates-open .gate-leaf-left  { transform: rotateY(-108deg); opacity: .1; }
+.gates-open .gate-leaf-right { transform: rotateY(108deg);  opacity: .1; }
+.gate-center-seal { transition: all .7s cubic-bezier(.22,1,.36,1); }
+.gates-open .gate-center-seal { transform: translateY(-50%) scale(.85); opacity: 0; pointer-events: none; }
+.cover-card { box-shadow: 0 25px 65px rgba(0,0,0,.9), inset 0 0 0 4px var(--card-1), inset 0 0 0 5.2px rgb(var(--line-rgb)); color: rgb(var(--ink-rgb)); }
+.monogram { width: 7rem; height: 7rem; }
+.mono-spin { transform-origin: 60px 64px; animation: spin 60s linear infinite; }
+#gate.intro .mono-draw { stroke-dasharray: 100; stroke-dashoffset: 100; animation: draw 1.6s cubic-bezier(.45,0,.2,1) .3s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.guest-block { margin: 2px 0 14px; }
+.plaque-name { font: 600 34px/1.25 'Cormorant Garamond', Georgia, serif;
+  background-image: linear-gradient(180deg, #fff4c8 0%, #f4d78c 28%, #c9993a 58%, #f7df9a 82%, #b5842a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.plaque-name.is-khmer { font: 700 25px/1.75 'Noto Serif Khmer', 'Kantumruy Pro', serif; }
+[data-theme="ivory"] .plaque-name { background-image: linear-gradient(180deg, #b0822f, #7c5414 45%, #5e3d0b); }
+.ask-name-btn { color: rgb(var(--gold-rgb)); }
+.seal-btn { display: inline-flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 14px; padding: 0; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.seal { position: relative; width: 92px; height: 92px; display: flex; align-items: center; justify-content: center; }
+.seal-ring { position: absolute; inset: 0; width: 100%; height: 100%; color: rgb(var(--gold-rgb)); animation: spin 36s linear infinite; }
+.seal-core { width: 68px; height: 68px; border-radius: 9999px; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 35% 30%, #fff3c4 0%, #f0d084 30%, #c89b3c 65%, #8f6418 100%);
+  box-shadow: 0 6px 16px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.7), inset 0 0 0 4px rgba(110,72,14,.45);
+  animation: sealGlow 2.8s ease-in-out infinite; transition: transform .3s cubic-bezier(.22,1,.36,1); }
+.seal-core svg { width: 38px; height: 26px; color: #5a0f1b; margin-top: 2px; }
+.seal-btn:hover .seal-core { transform: scale(1.06); }
+.seal-label { display: flex; flex-direction: column; align-items: center; line-height: 1.2; }
+.seal-km { font: 700 16px/1.7 'Noto Serif Khmer', 'Kantumruy Pro', serif; color: rgb(var(--gold-rgb)); }
+html[lang="en"] .seal-km { font: 600 14px/1.5 'Cinzel', serif; letter-spacing: .1em; }
+.seal-en { font: 600 9px/1 'Cinzel', serif; letter-spacing: .32em; text-transform: uppercase; color: rgb(var(--inkm-rgb)); margin-top: 2px; }
+html[lang="en"] .seal-en { display: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes sealGlow { 0%, 100% { box-shadow: 0 6px 16px rgba(0,0,0,.45), 0 0 0 0 rgba(244,215,140,.45); } 50% { box-shadow: 0 6px 16px rgba(0,0,0,.45), 0 0 0 12px rgba(244,215,140,0); } }
+.seal-btn.opening .seal-core { animation: none; transform: scale(1.25); opacity: 0; transition: transform .45s cubic-bezier(.22,1,.36,1), opacity .45s ease; }
+.seal-btn.opening .seal-ring { opacity: 0; transition: opacity .5s ease; }
+@media (max-height: 700px) {
+  .cover-card { padding-top: 1rem !important; padding-bottom: 1.1rem !important; }
+  .monogram { width: 5rem; height: 5rem; }
+  .seal { width: 76px; height: 76px; } .seal-core { width: 56px; height: 56px; }
+  .plaque-name { font-size: 28px; } .plaque-name.is-khmer { font-size: 21px; }
+}
+@media (prefers-reduced-motion: reduce) { #gate.intro .mono-draw { stroke-dashoffset: 0; } }

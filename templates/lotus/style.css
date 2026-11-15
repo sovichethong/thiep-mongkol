@@ -1,0 +1,73 @@
+/* Lotus Paper — soft cream paper, framed oval portraits, falling blossoms */
+:root, [data-theme="mocha"] {
+  --bg: #f4e6d2; --paper: #fdf8ef; --paper-2: #f8eddd;
+  --ink: #4b3427; --ink-soft: #85695a; --accent: #8a5a3b; --on-accent: #fffaf2;
+  --gold: #b48a55; --line: rgb(180 138 85 / .4); --glow: #f3cdb9;
+  --tint: rgb(255 255 255 / .5); --field: #fffdf9; --field-ink: #4b3427; --glass: rgb(255 255 255 / .78);
+  --gold-rgb: 138 90 59; --line-rgb: 180 138 85; --ink-rgb: 75 52 39; --inkm-rgb: 133 105 90; --shade-rgb: 180 138 85;
+}
+[data-theme="rose"] {
+  --bg: #f6e4e1; --paper: #fffaf8; --paper-2: #fbeeeb;
+  --ink: #4d2f33; --ink-soft: #8d6a6e; --accent: #9d4f5c; --on-accent: #fff8f7;
+  --gold: #c39a7d; --line: rgb(195 154 125 / .42); --glow: #f4c4cb; --field-ink: #4d2f33;
+  --gold-rgb: 157 79 92; --line-rgb: 195 154 125; --ink-rgb: 77 47 51; --inkm-rgb: 141 106 110; --shade-rgb: 195 154 125;
+}
+[data-theme="sage"] {
+  --bg: #e8eadd; --paper: #fbfbf5; --paper-2: #f1f3e8;
+  --ink: #353c2f; --ink-soft: #6c7562; --accent: #5b6a4d; --on-accent: #fbfbf4;
+  --gold: #a8955f; --line: rgb(168 149 95 / .42); --glow: #d6dfbd; --field-ink: #353c2f;
+  --gold-rgb: 91 106 77; --line-rgb: 168 149 95; --ink-rgb: 53 60 47; --inkm-rgb: 108 117 98; --shade-rgb: 168 149 95;
+}
+
+body {
+  background: radial-gradient(70% 40% at 0% 0%, color-mix(in srgb, var(--glow) 45%, transparent), transparent 70%),
+              radial-gradient(60% 40% at 100% 60%, color-mix(in srgb, var(--glow) 35%, transparent), transparent 70%), var(--bg);
+  background-attachment: fixed;
+}
+.sheet {
+  border-radius: 24px; border: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--paper), var(--paper-2));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .8), 0 22px 44px -32px rgb(70 40 20 / .55);
+}
+.sheet::before { content: ""; position: absolute; inset: 7px; border: 1px solid var(--line); border-radius: 18px; pointer-events: none; opacity: .6; }
+.btn-solid { box-shadow: 0 10px 20px -12px var(--accent); }
+.orn { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 6px auto 18px; color: var(--gold); }
+.orn::before, .orn::after { content: ""; width: 54px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.orn::after { transform: scaleX(-1); }
+.orn svg { width: 24px; height: 16px; }
+
+/* Cover */
+#gate {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 62px 30px 34px;
+  background: radial-gradient(110% 60% at 10% 12%, var(--glow), transparent 60%), radial-gradient(90% 55% at 100% 100%, var(--glow), transparent 62%), var(--paper);
+}
+#gate::before { content: ""; position: absolute; inset: 12px; border: 1px solid var(--line); border-radius: 28px; pointer-events: none; }
+#gate.gates-open { transform: translateY(-2%) scale(1.03); }
+.petal:nth-child(3n) { color: var(--glow); opacity: .9; }
+.cv-body { position: relative; z-index: 2; width: 100%; max-width: 360px; color: var(--accent); }
+.cv-title { font-size: 18px; }
+html[lang="en"] .cv-title { font-size: 15px; letter-spacing: .3em; text-transform: uppercase; }
+.cv-photo { width: 156px; height: 206px; margin: 16px auto 18px; padding: 6px; border-radius: 999px; border: 1px solid var(--gold); }
+.cv-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; border-radius: 999px; }
+.cv-names { font: 500 42px/1.05 'Cormorant Garamond', Georgia, serif; color: var(--ink); }
+.cv-names em { font-style: italic; color: var(--gold); }
+.cv-date { margin-top: 12px; }
+.cv-rule { width: 42px; height: 1px; margin: 18px auto 14px; background: var(--gold); }
+.guest-label { color: var(--ink-soft); }
+.plaque-name { margin-top: 2px; color: var(--accent); }
+.open-btn { margin-top: 22px; min-width: 168px; padding: 12px 26px; font-size: 15px; animation: softPulse 2.8s ease-in-out 2.4s infinite; }
+.open-btn.opening { transform: scale(.94); }
+@keyframes softPulse { 0%,100% { box-shadow: 0 10px 20px -12px var(--accent), 0 0 0 0 rgb(var(--line-rgb) / .45); } 50% { box-shadow: 0 10px 20px -12px var(--accent), 0 0 0 12px rgb(var(--line-rgb) / 0); } }
+@media (max-height: 700px) {
+  #gate { padding-top: 54px; padding-bottom: 22px; }
+  .cv-photo { width: 120px; height: 158px; margin: 10px auto 12px; }
+  .cv-names { font-size: 34px; } .cv-rule { margin: 12px auto 10px; }
+  .plaque-name { font-size: 25px; } .plaque-name.is-khmer { font-size: 19px; }
+  .open-btn { margin-top: 14px; }
+}
+
+/* Hero: arched photo */
+.hero { padding-top: 24px; }
+.hero-photo { padding: 6px; border: 1px solid var(--line); border-radius: 220px 220px 18px 18px; }
+.hero-photo > div { border-radius: 214px 214px 13px 13px; }
+.g-tile { border-radius: 14px; }
