@@ -1,24 +1,15 @@
 <!DOCTYPE html>
-<!-- Site root.
-     Guest links already sent for Kiry & Lalin point here (index.html?to=Name), so this page forwards
-     every visit, with its ?to=Name etc., to that project. After the wedding, change GO_TO to "home/"
-     to make the landing page the front page. -->
+<!-- Site root: forwards to the landing page (home/). Couples' invitations live at invites/<name>/. -->
 <html lang="km">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>សិរីមង្គលអាពាហ៍ពិពាហ៍ — Lim Sovannkiry &amp; Ou Lalin</title>
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="សិរីមង្គលអាពាហ៍ពិពាហ៍ • Lim Sovannkiry &amp; Ou Lalin" />
-  <meta property="og:description" content="Sunday 22 November 2026 • 5:00 PM • The Grand Terrace, Phnom Penh" />
+  <title>ធៀបមង្គល — Digital Wedding Invitations</title>
   <meta name="theme-color" content="#f4e6d2" />
-  <script>
-    var GO_TO = "invites/kiry-lalin/";
-    location.replace(GO_TO + location.search + location.hash);
-  </script>
-  <noscript><meta http-equiv="refresh" content="0; url=invites/kiry-lalin/" /></noscript>
+  <script>location.replace("home/" + location.search + location.hash);</script>
+  <noscript><meta http-equiv="refresh" content="0; url=home/" /></noscript>
 </head>
 <body style="background:#f4e6d2">
-  <p style="font-family:sans-serif;text-align:center;margin-top:40vh"><a href="invites/kiry-lalin/">Open the invitation</a></p>
+  <p style="font-family:sans-serif;text-align:center;margin-top:40vh"><a href="home/">Open</a></p>
 </body>
 </html>

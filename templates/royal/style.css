@@ -20,13 +20,14 @@
   --gold: #e0bc68; --line: rgb(var(--line-rgb) / .6); --glow: #a01f33;
   --field: #fffdf9; --field-ink: #2c2418; --glass: color-mix(in srgb, var(--card-2) 80%, transparent);
 }
+[data-theme="ivory"] { --on-accent: #fff8eb; }
 
 /* Typography from the printed card */
 .font-khmer-moul { font-family: 'Moul', 'Noto Serif Khmer', serif; font-weight: 400; line-height: 2; color: rgb(var(--gold-rgb)); padding-block: .12em; }
 .font-khmer-title { color: rgb(var(--gold-rgb)); padding-block: .08em; }
 .font-khmer-formal { font-family: 'Noto Serif Khmer', 'Kantumruy Pro', serif; font-weight: 400; line-height: 1.95; }
 .font-khmer-formal.text-sm { font-size: 15px; }
-.font-en-cinzel { font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif; letter-spacing: .16em; }
+.font-en-cinzel { font-family: 'Cinzel', var(--serif), Georgia, serif; letter-spacing: .16em; }
 html[lang="en"] .font-khmer-moul  { font-family: 'Cinzel', 'Moul', serif; font-weight: 600; letter-spacing: .05em; line-height: 1.6; }
 html[lang="en"] .font-khmer-title { font-family: 'Cinzel', 'Noto Serif Khmer', serif; font-weight: 600; letter-spacing: .06em; line-height: 1.5; }
 html[lang="en"] .t-moul { font-family: 'Cinzel', 'Moul', serif; letter-spacing: .04em; }
@@ -68,8 +69,9 @@ body { background: var(--bg-outer); }
   background-size: 260% 100%, 100% 100%; background-repeat: no-repeat; animation: sheen 5.5s ease-in-out 2.6s infinite;
 }
 @keyframes sheen { 0% { background-position: 130% 0, 0 0; } 45%, 100% { background-position: -40% 0, 0 0; } }
-.hero-names, .ft-names { font-family: 'Pinyon Script', 'Cormorant Garamond', cursive; font-weight: 400; font-size: 38px; white-space: nowrap; padding: .1em .3em .18em;
+.hero-names, .ft-names { font-family: 'Pinyon Script', var(--serif), cursive; font-weight: 400; font-size: 38px; white-space: nowrap; padding: .1em .3em .18em;
   background-image: linear-gradient(180deg, #fff4c8 0%, #f4d78c 28%, #c9993a 58%, #f7df9a 82%, #b5842a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+[data-theme="ivory"] .hero-names { background-image: linear-gradient(180deg, #b0822f 0%, #7c5414 45%, #a87a2a 75%, #5e3d0b 100%); }
 .hero-names em, .ft-names em { color: transparent; font-style: normal; }
 footer .ft-angkor { color: #e0bc68; opacity: .6; }
 footer .ft-thanks, footer .cv-date { color: #e5c98d; }
@@ -125,7 +127,7 @@ html[lang="en"] .mono { font: 600 14px/1 'Cinzel', serif; }
 #gate.intro .mono-draw { stroke-dasharray: 100; stroke-dashoffset: 100; animation: draw 1.6s cubic-bezier(.45,0,.2,1) .3s forwards; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 .guest-block { margin: 2px 0 14px; }
-.plaque-name { font: 600 34px/1.25 'Cormorant Garamond', Georgia, serif;
+.plaque-name { font: 600 34px/1.25 var(--serif), Georgia, serif;
   background-image: linear-gradient(180deg, #fff4c8 0%, #f4d78c 28%, #c9993a 58%, #f7df9a 82%, #b5842a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .plaque-name.is-khmer { font: 700 25px/1.75 'Noto Serif Khmer', 'Kantumruy Pro', serif; }
 [data-theme="ivory"] .plaque-name { background-image: linear-gradient(180deg, #b0822f, #7c5414 45%, #5e3d0b); }

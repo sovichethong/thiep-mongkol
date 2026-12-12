@@ -1,4 +1,4 @@
-/* Lotus Paper — soft cream paper, framed oval portraits, falling blossoms */
+/* Lotus Paper — soft cream paper, photos in Khmer temple arches, falling blossoms */
 window.TEMPLATE = {
   id: "lotus",
   themes: [

@@ -1,0 +1,101 @@
+/* Champa Night — indigo sky with star dust, moonlit cards with a gold hairline, champa flowers, round moon frames */
+:root { --serif: 'Playfair Display', 'Cormorant Garamond'; }
+:root, [data-theme="indigo"] {
+  --bg: #10163a; --paper: #182050; --paper-2: #141b45;
+  --ink: #efe8d8; --ink-soft: #a9abc9; --accent: #e5c584; --on-accent: #141a3f;
+  --gold: #d9b46a; --line: rgb(229 197 132 / .28); --glow: #2c3a86;
+  --tint: rgb(255 255 255 / .045); --field: #1a2252; --field-ink: #efe8d8; --glass: rgb(16 22 58 / .82);
+  --cp-heart: #f2c45c; --cp-petal: #fbf4e4; --moon: #f3e3b4;
+  --gold-rgb: 229 197 132; --line-rgb: 229 197 132; --ink-rgb: 239 232 216; --inkm-rgb: 169 171 201; --shade-rgb: 0 0 0;
+}
+[data-theme="dusk"] {
+  --bg: #241634; --paper: #2f1d44; --paper-2: #29193c;
+  --ink: #f2e7dc; --ink-soft: #bea8c4; --accent: #ecc58f; --on-accent: #2a1838;
+  --gold: #deb377; --line: rgb(236 197 143 / .28); --glow: #5a2f62;
+  --field: #2e1d42; --field-ink: #f2e7dc; --glass: rgb(36 22 52 / .84); --cp-heart: #f4b85a; --moon: #f6dfb6;
+  --gold-rgb: 236 197 143; --line-rgb: 236 197 143; --ink-rgb: 242 231 220; --inkm-rgb: 190 168 196;
+}
+/* star dust */
+body {
+  background: radial-gradient(circle, rgb(255 248 230 / .55) 0 .8px, transparent 1.4px) 0 0 / 97px 113px,
+              radial-gradient(circle, rgb(255 248 230 / .35) 0 .6px, transparent 1.2px) 40px 60px / 61px 71px,
+              radial-gradient(70% 35% at 85% 0%, var(--glow), transparent 70%),
+              radial-gradient(60% 40% at 0% 70%, color-mix(in srgb, var(--glow) 60%, transparent), transparent 70%), var(--bg);
+  background-attachment: fixed;
+}
+
+/* Heading: champa sprig, Moul title, an English line in italic */
+.cp-orn { display: block; width: 150px; height: 28px; margin: 0 auto 6px; color: var(--gold); }
+.sec-title { font-size: 20px; color: var(--accent); }
+html[lang="en"] .sec-title { margin-bottom: 18px; font-size: 30px; font-weight: 500; font-style: italic; }
+.eyebrow { margin: 0 0 18px; font: italic 500 14px/1.5 var(--serif), serif; letter-spacing: .04em; text-transform: none; color: var(--ink-soft); }
+.eyebrow:empty, html[lang="en"] .eyebrow { display: none; }
+
+/* Moonlit glass cards with a double gold hairline */
+main { gap: 20px; }
+.sheet { border-radius: 22px; border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgb(255 255 255 / .065), rgb(255 255 255 / .02)), var(--paper-2);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .07), 0 30px 50px -34px rgb(0 0 0 / .85); }
+.sheet::before { content: ""; position: absolute; inset: 6px; border: 1px solid rgb(var(--line-rgb) / .14); border-radius: 17px; pointer-events: none; }
+.btn-solid { box-shadow: 0 10px 24px -12px rgb(var(--gold-rgb) / .7); }
+.btn-ghost { background: transparent; }
+.facts > div, .cd-box, .pg-main .pg-text, .wish, .done-box, .map-box { border-radius: 14px; }
+.mono { font: 400 15px/1 'Moul', serif; color: var(--gold); }
+html[lang="en"] .mono { font: italic 500 22px/1 var(--serif), serif; }
+.cn-alt { font-family: var(--serif), serif; font-size: 14px; }
+.cal { background: var(--paper); }
+
+/* Hero + portraits: round, like the moon */
+.hero { padding-top: 30px; }
+.hero-photo { width: 84%; margin: 0 auto; aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 0 1px var(--gold), 0 0 60px -10px rgb(var(--gold-rgb) / .45); }
+.hero-photo > div { border-radius: 50%; }
+.hero-photo::before { content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 1px dashed rgb(var(--line-rgb) / .5); pointer-events: none; }
+.hero-names { margin-top: 24px; font-style: italic; }
+.hero-names em, .ft-names em { font-style: normal; }
+.portrait-frame { padding: 5px; border: 0; border-radius: 50%; background: none; box-shadow: 0 0 0 1px var(--line); }
+.portrait-oval { aspect-ratio: 1; border-radius: 50%; }
+.ft-names { font-style: italic; }
+.ft-angkor { opacity: .4; }
+
+/* ---------- Cover: night sky, crescent moon, a round portrait ---------- */
+#gate { display: flex; align-items: center; justify-content: center; text-align: center; padding: 60px 28px 36px;
+  background: radial-gradient(70% 45% at 80% 8%, var(--glow), transparent 70%), var(--bg); }
+#gate.gates-open { transform: translateY(-3%); }
+.cp-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .12; filter: grayscale(.4) blur(1.5px); mix-blend-mode: luminosity; }
+.cp-sky { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--bg) 55%, transparent), color-mix(in srgb, var(--bg) 25%, transparent) 40%, var(--bg) 96%); }
+.cp-moon { position: absolute; top: 74px; right: 30px; width: 42px; height: 42px; border-radius: 50%;
+  box-shadow: inset -9px 4px 0 0 var(--moon); filter: drop-shadow(0 0 14px rgb(243 227 180 / .45)); transform: rotate(-12deg); }
+.cp-star { position: absolute; border-radius: 50%; background: #fff6df; box-shadow: 0 0 6px 1px rgb(255 246 223 / .6); animation: twinkle 3.6s ease-in-out infinite; }
+@keyframes twinkle { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+#petals .petal { color: var(--cp-petal); opacity: .6; }
+.cv-body { position: relative; z-index: 2; width: 100%; max-width: 340px; color: var(--ink); }
+.cv-title { font-size: 18px; color: var(--accent); }
+html[lang="en"] .cv-title { font: 500 13px/1.6 var(--serif), serif; letter-spacing: .32em; text-transform: uppercase; }
+.cv-photo { position: relative; width: 204px; height: 204px; margin: 16px auto 18px; }
+.cv-photo img { position: absolute; inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); border-radius: 50%; object-fit: cover; object-position: center 22%;
+  box-shadow: 0 0 0 1.5px var(--gold), 0 0 46px rgb(var(--gold-rgb) / .3); }
+.cp-ring { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--gold); animation: cpSpin 90s linear infinite; }
+@keyframes cpSpin { to { transform: rotate(360deg); } }
+.cp-tie { position: absolute; left: 50%; bottom: -4px; width: 34px; height: 34px; margin-left: -17px; color: var(--cp-petal); filter: drop-shadow(0 2px 4px rgb(0 0 0 / .4)); }
+.cv-names { font: italic 500 38px/1.1 var(--serif), Georgia, serif; color: var(--ink); }
+.cv-names em { font-style: normal; color: var(--accent); }
+#gate .cv-date { margin-top: 10px; color: var(--ink-soft); }
+#gate .cp-orn { width: 130px; margin: 12px auto 6px; }
+.guest-label { color: var(--ink-soft); }
+.plaque-name { margin-top: 2px; color: var(--accent); }
+html[lang="en"] .plaque-name { font-style: italic; font-weight: 500; }
+.open-btn { margin-top: 20px; min-width: 168px; padding: 12px 28px; font-size: 15px; color: var(--accent); background: rgb(var(--gold-rgb) / .08); border: 1px solid rgb(var(--gold-rgb) / .7);
+  animation: moonGlow 3s ease-in-out 2.4s infinite; }
+.open-btn svg { width: 18px; height: 18px; color: var(--cp-petal); }
+.open-btn:hover { background: rgb(var(--gold-rgb) / .16); }
+.open-btn.opening { transform: scale(.94); }
+@keyframes moonGlow { 0%, 100% { box-shadow: 0 0 0 0 rgb(var(--gold-rgb) / .35); } 50% { box-shadow: 0 0 0 12px rgb(var(--gold-rgb) / 0); } }
+@media (max-height: 700px) {
+  #gate { padding-top: 52px; padding-bottom: 26px; }
+  .cv-photo { width: 156px; height: 156px; margin: 10px auto 12px; }
+  .cv-names { font-size: 31px; } #gate .cp-orn { margin: 8px auto 2px; }
+  .plaque-name { font-size: 25px; } .plaque-name.is-khmer { font-size: 19px; }
+  .open-btn { margin-top: 12px; }
+  .cp-moon { top: 60px; width: 34px; height: 34px; }
+}

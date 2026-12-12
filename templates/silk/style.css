@@ -1,0 +1,125 @@
+/* Sampot Silk — jade silk ground, ivory cards edged with woven pidan bands, tiered temple-gable photo frames */
+:root {
+  --serif: 'Gilda Display', 'Cormorant Garamond';
+  /* tiered gable of a Khmer temple doorway; photos are masked to it */
+  --gable: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 140' preserveAspectRatio='none'%3E%3Cpath d='M0 140V50h7V42h9c3-12 13-20 22-26L50 0l12 16c9 6 19 14 22 26h9v8h7v90z'/%3E%3C/svg%3E");
+  /* woven border of a hol / pidan silk: diamonds, dots and edge threads */
+  --weave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='16' viewBox='0 0 24 16'%3E%3Cpath d='M0 0h24v1.2H0zM0 14.8h24V16H0zM12 3.5l5 4.5-5 4.5-5-4.5zM0 5.5l2.5 2.5L0 10.5zM24 5.5l-2.5 2.5 2.5 2.5z'/%3E%3Ccircle cx='6' cy='8' r='1'/%3E%3Ccircle cx='18' cy='8' r='1'/%3E%3C/svg%3E");
+  /* shot-silk sheen and fine threads */
+  --silk: linear-gradient(115deg, rgb(255 255 255 / 0) 0%, rgb(255 255 255 / .08) 28%, rgb(255 255 255 / 0) 46%, rgb(255 255 255 / .06) 72%, rgb(255 255 255 / 0) 90%),
+          repeating-linear-gradient(90deg, rgb(0 0 0 / .06) 0 1px, transparent 1px 3px),
+          repeating-linear-gradient(0deg, rgb(255 255 255 / .03) 0 1px, transparent 1px 3px);
+}
+html { font-synthesis: none; }   /* Gilda Display has one weight and no italic */
+em, .mono, .cn-alt, .lb-caption { font-style: normal; }
+:root, [data-theme="jade"] {
+  --bg: #1d5a4f; --band: #133f37; --paper: #fbf6ea; --paper-2: #f3e9d3;
+  --ink: #1f2a26; --ink-soft: #5f6a63; --accent: #1d5a4f; --on-accent: #fbf3dd;
+  --gold: #a8843c; --gold-hi: #e4c67e; --line: rgb(168 132 60 / .42); --glow: #2c7a6a;
+  --tint: rgb(29 90 79 / .05); --field: #fffdf7; --field-ink: #1f2a26; --glass: rgb(251 246 234 / .88);
+  --gold-rgb: 29 90 79; --line-rgb: 168 132 60; --ink-rgb: 31 42 38; --inkm-rgb: 95 106 99; --shade-rgb: 168 132 60;
+}
+[data-theme="peacock"] {
+  --bg: #1b4766; --band: #112f45; --accent: #1b4766; --glow: #2a6690; --tint: rgb(27 71 102 / .05);
+  --ink: #1d2733; --ink-soft: #5c6673; --field-ink: #1d2733;
+  --gold-rgb: 27 71 102; --ink-rgb: 29 39 51; --inkm-rgb: 92 102 115;
+}
+[data-theme="mulberry"] {
+  --bg: #5b2343; --band: #3d162d; --accent: #6a2a4e; --glow: #84385f; --tint: rgb(106 42 78 / .05);
+  --ink: #2e1d26; --ink-soft: #6e5b64; --field-ink: #2e1d26;
+  --gold-rgb: 106 42 78; --ink-rgb: 46 29 38; --inkm-rgb: 110 91 100;
+}
+
+body { background: var(--silk), radial-gradient(80% 50% at 50% 0%, var(--glow), transparent 70%), var(--bg); background-attachment: fixed; }
+
+/* Section heading: temple gable, Moul title, English line, woven rule */
+.sk-gable { display: block; width: 46px; height: 23px; margin: 0 auto 4px; color: var(--gold); }
+.sec-title { font-size: 20px; color: var(--accent); }
+html[lang="en"] .sec-title { font-size: 31px; }
+html[lang="en"] .t-moul { font-weight: 400; }
+.eyebrow { margin: 2px 0 0; font: 400 11px/1.4 var(--serif), serif; letter-spacing: .3em; color: var(--gold); }
+.eyebrow:empty, html[lang="en"] .eyebrow { display: none; }
+.sk-rule { display: block; width: 132px; height: 10px; margin: 12px auto 18px; background: var(--gold);
+  -webkit-mask: var(--weave) center / auto 10px repeat-x; mask: var(--weave) center / auto 10px repeat-x; }
+
+/* Ivory silk cards between two woven bands */
+main { gap: 22px; }
+.sheet {
+  padding: 32px 22px 30px; border-radius: 3px; border-block: 12px solid var(--band);
+  background: linear-gradient(165deg, var(--paper), var(--paper-2));
+  box-shadow: inset 0 0 0 7px var(--paper), inset 0 0 0 8px var(--line), 0 26px 40px -26px rgb(0 0 0 / .65);
+}
+.sheet::before, .sheet::after { content: ""; position: absolute; left: 0; right: 0; height: 12px; background: var(--gold-hi); opacity: .9;
+  -webkit-mask: var(--weave) 0 0 / auto 12px repeat-x; mask: var(--weave) 0 0 / auto 12px repeat-x; }
+.sheet::before { top: -12px; } .sheet::after { bottom: -12px; }
+
+/* Crisp shapes */
+.btn, .choice span, .db-btn, .chip, .ask-name-btn, .ask-name-form input, .ask-name-form button, .lang-pill, .lang-pill button { border-radius: 3px; }
+.input, .facts > div, .cd-box, .pg-main .pg-text, .wish, .done-box, .g-tile, .map-box, .cal, .qr-show, .day-banner, .k-nav-bar, .k-nav-btn, .music-fab { border-radius: 4px; }
+.btn-solid { border-color: var(--gold); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12), 0 10px 18px -12px var(--accent); }
+.btn-ghost { border-color: var(--line); }
+.mono { font: 400 15px/1 'Moul', serif; color: var(--gold); }
+html[lang="en"] .mono { font: 400 22px/1 var(--serif), serif; }
+
+/* Hero: framed like a painting, gold hairline inside */
+.hero { padding-top: 22px; }
+.hero-photo { aspect-ratio: 4 / 4.8; }
+.hero-photo::after { content: ""; position: absolute; inset: 8px; border: 1px solid rgb(244 228 186 / .85); pointer-events: none; }
+
+/* Portraits: tiered temple gable with a gold edge */
+.portrait-frame { padding: 2px; border: 0; border-radius: 0; background: linear-gradient(180deg, var(--gold-hi), var(--gold));
+  -webkit-mask: var(--gable) 0 0 / 100% 100%; mask: var(--gable) 0 0 / 100% 100%; }
+.portrait-oval { aspect-ratio: 3 / 4.3; border-radius: 0; -webkit-mask: var(--gable) 0 0 / 100% 100%; mask: var(--gable) 0 0 / 100% 100%; }
+
+/* Footer sits on the silk */
+.ft-angkor { color: var(--gold-hi); opacity: .6; }
+.ft-names { color: #fbf3dd; }
+.ft-names em { color: var(--gold-hi); }
+.ft-thanks { color: var(--gold-hi); }
+footer .cv-date { color: rgb(251 243 221 / .7); }
+
+/* ---------- Cover: two silk curtains with woven hems that part ---------- */
+#gate { display: flex; align-items: center; justify-content: center; text-align: center; padding: 58px 28px 44px; background: transparent; }
+#gate.gates-open { opacity: 1; }
+#gate.opacity-0 { opacity: 0; }
+.sk-curtain {
+  position: absolute; top: 0; bottom: 0; width: 50.5%; transition: transform 1.25s cubic-bezier(.65,0,.35,1);
+  background: linear-gradient(var(--band), var(--band)) top / 100% 30px no-repeat, linear-gradient(var(--band), var(--band)) bottom / 100% 30px no-repeat,
+              var(--silk), radial-gradient(90% 55% at var(--gx) 30%, var(--glow), transparent 70%), var(--bg);
+}
+.sk-l { left: 0; --gx: 100%; box-shadow: inset -14px 0 22px -18px rgb(0 0 0 / .6); }
+.sk-r { right: 0; --gx: 0%; box-shadow: inset 14px 0 22px -18px rgb(0 0 0 / .6); }
+.sk-curtain::before, .sk-curtain::after { content: ""; position: absolute; left: 0; right: 0; height: 16px; background: var(--gold-hi); opacity: .85;
+  -webkit-mask: var(--weave) 0 0 / auto 16px repeat-x; mask: var(--weave) 0 0 / auto 16px repeat-x; }
+.sk-curtain::before { top: 7px; } .sk-curtain::after { bottom: 7px; }
+.sk-r::before, .sk-r::after { -webkit-mask-position: right 0 top 0; mask-position: right 0 top 0; }
+.gates-open .sk-l { transform: translateX(-101%); }
+.gates-open .sk-r { transform: translateX(101%); }
+.cv-body { position: relative; z-index: 2; width: 100%; max-width: 340px; color: #fbf3dd; transition: opacity .45s ease, transform .6s ease; }
+.gates-open .cv-body { opacity: 0; transform: scale(.97); }
+#petals .petal { color: var(--gold-hi); opacity: .5; }
+.cv-gable { width: 54px; height: 27px; color: var(--gold-hi); }
+.cv-title { font-size: 18px; color: var(--gold-hi); }
+html[lang="en"] .cv-title { font-size: 14px; letter-spacing: .3em; text-transform: uppercase; }
+.cv-photo { width: 164px; height: 226px; margin: 14px auto 16px; padding: 2px; background: linear-gradient(180deg, var(--gold-hi), var(--gold));
+  -webkit-mask: var(--gable) 0 0 / 100% 100%; mask: var(--gable) 0 0 / 100% 100%; }
+.cv-photo > div { width: 100%; height: 100%; padding: 4px; background: var(--band); -webkit-mask: var(--gable) 0 0 / 100% 100%; mask: var(--gable) 0 0 / 100% 100%; }
+.cv-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; -webkit-mask: var(--gable) 0 0 / 100% 100%; mask: var(--gable) 0 0 / 100% 100%; }
+.cv-names { font: 400 40px/1.05 var(--serif), Georgia, serif; color: #fbf3dd; }
+.cv-names em { color: var(--gold-hi); }
+#gate .cv-date { margin-top: 10px; color: rgb(251 243 221 / .75); }
+#gate .sk-rule { width: 110px; margin: 14px auto 10px; background: var(--gold-hi); }
+.guest-label { color: rgb(251 243 221 / .8); }
+.plaque-name { margin-top: 2px; color: var(--gold-hi); }
+.ask-name-btn { color: #fbf3dd; }
+.open-btn { margin-top: 20px; min-width: 168px; padding: 12px 26px; font-size: 15px; background: #fbf3dd; color: var(--band); border: 1px solid var(--gold-hi);
+  box-shadow: 0 0 0 4px rgb(228 198 126 / .18), 0 12px 24px -12px rgb(0 0 0 / .6); }
+.open-btn.opening { transform: scale(.94); }
+@media (max-height: 700px) {
+  #gate { padding-top: 50px; padding-bottom: 38px; }
+  .cv-gable { display: none; }
+  .cv-photo { width: 124px; height: 172px; margin: 8px auto 10px; }
+  .cv-names { font-size: 33px; } #gate .sk-rule { margin: 10px auto 6px; }
+  .plaque-name { font-size: 25px; } .plaque-name.is-khmer { font-size: 19px; }
+  .open-btn { margin-top: 12px; }
+}

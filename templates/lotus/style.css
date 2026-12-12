@@ -1,4 +1,13 @@
-/* Lotus Paper — soft cream paper, framed oval portraits, falling blossoms */
+/* Lotus Paper — soft cream paper, photos in pointed Khmer arches, kbach ornaments, falling blossoms */
+:root {
+  --serif: 'Marcellus', 'Cormorant Garamond';
+  /* pointed arch of a Khmer temple window; photos are masked to it */
+  --arch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 140' preserveAspectRatio='none'%3E%3Cpath d='M0 140V58C0 34 28 22 50 0c22 22 50 34 50 58v82z'/%3E%3C/svg%3E");
+  /* kbach band: alternating flame leaves, as on silk borders and temple lintels */
+  --kbach: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10' viewBox='0 0 28 14'%3E%3Cpath d='M7 1c3 3 4 7 0 12-4-5-3-9 0-12z'/%3E%3Cpath d='M21 13c-3-3-4-7 0-12 4 5 3 9 0 12z' opacity='.55'/%3E%3C/svg%3E");
+}
+html { font-synthesis: none; }   /* Marcellus has one weight and no italic: no faux bold or slant */
+em, .mono, .cn-alt, .lb-caption { font-style: normal; }
 :root, [data-theme="mocha"] {
   --bg: #f4e6d2; --paper: #fdf8ef; --paper-2: #f8eddd;
   --ink: #4b3427; --ink-soft: #85695a; --accent: #8a5a3b; --on-accent: #fffaf2;
@@ -25,15 +34,14 @@ body {
   background-attachment: fixed;
 }
 .sheet {
-  border-radius: 24px; border: 1px solid var(--line);
+  border-radius: 10px; border: 1px solid var(--line);
   background: linear-gradient(180deg, var(--paper), var(--paper-2));
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .8), 0 22px 44px -32px rgb(70 40 20 / .55);
 }
-.sheet::before { content: ""; position: absolute; inset: 7px; border: 1px solid var(--line); border-radius: 18px; pointer-events: none; opacity: .6; }
 .btn-solid { box-shadow: 0 10px 20px -12px var(--accent); }
 .orn { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 6px auto 18px; color: var(--gold); }
-.orn::before, .orn::after { content: ""; width: 54px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
-.orn::after { transform: scaleX(-1); }
+.orn::before, .orn::after { content: ""; width: 60px; height: 10px; background: var(--gold); opacity: .8;
+  -webkit-mask: var(--kbach) center / 20px 10px repeat-x; mask: var(--kbach) center / 20px 10px repeat-x; }
 .orn svg { width: 24px; height: 16px; }
 
 /* Cover */
@@ -41,16 +49,16 @@ body {
   display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 62px 30px 34px;
   background: radial-gradient(110% 60% at 10% 12%, var(--glow), transparent 60%), radial-gradient(90% 55% at 100% 100%, var(--glow), transparent 62%), var(--paper);
 }
-#gate::before { content: ""; position: absolute; inset: 12px; border: 1px solid var(--line); border-radius: 28px; pointer-events: none; }
+#gate::before { content: ""; position: absolute; inset: 12px; border: 1px solid var(--line); border-radius: 10px; pointer-events: none; }
 #gate.gates-open { transform: translateY(-2%) scale(1.03); }
 .petal:nth-child(3n) { color: var(--glow); opacity: .9; }
 .cv-body { position: relative; z-index: 2; width: 100%; max-width: 360px; color: var(--accent); }
 .cv-title { font-size: 18px; }
 html[lang="en"] .cv-title { font-size: 15px; letter-spacing: .3em; text-transform: uppercase; }
-.cv-photo { width: 156px; height: 206px; margin: 16px auto 18px; padding: 6px; border-radius: 999px; border: 1px solid var(--gold); }
-.cv-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; border-radius: 999px; }
-.cv-names { font: 500 42px/1.05 'Cormorant Garamond', Georgia, serif; color: var(--ink); }
-.cv-names em { font-style: italic; color: var(--gold); }
+.cv-photo { width: 156px; height: 218px; margin: 16px auto 18px; padding: 1.5px; background: var(--gold); -webkit-mask: var(--arch) 0 0 / 100% 100%; mask: var(--arch) 0 0 / 100% 100%; }
+.cv-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; -webkit-mask: var(--arch) 0 0 / 100% 100%; mask: var(--arch) 0 0 / 100% 100%; }
+.cv-names { font: 500 42px/1.05 var(--serif), Georgia, serif; color: var(--ink); }
+.cv-names em { color: var(--gold); }
 .cv-date { margin-top: 12px; }
 .cv-rule { width: 42px; height: 1px; margin: 18px auto 14px; background: var(--gold); }
 .guest-label { color: var(--ink-soft); }
@@ -60,7 +68,7 @@ html[lang="en"] .cv-title { font-size: 15px; letter-spacing: .3em; text-transfor
 @keyframes softPulse { 0%,100% { box-shadow: 0 10px 20px -12px var(--accent), 0 0 0 0 rgb(var(--line-rgb) / .45); } 50% { box-shadow: 0 10px 20px -12px var(--accent), 0 0 0 12px rgb(var(--line-rgb) / 0); } }
 @media (max-height: 700px) {
   #gate { padding-top: 54px; padding-bottom: 22px; }
-  .cv-photo { width: 120px; height: 158px; margin: 10px auto 12px; }
+  .cv-photo { width: 120px; height: 168px; margin: 10px auto 12px; }
   .cv-names { font-size: 34px; } .cv-rule { margin: 12px auto 10px; }
   .plaque-name { font-size: 25px; } .plaque-name.is-khmer { font-size: 19px; }
   .open-btn { margin-top: 14px; }
@@ -68,6 +76,11 @@ html[lang="en"] .cv-title { font-size: 15px; letter-spacing: .3em; text-transfor
 
 /* Hero: arched photo */
 .hero { padding-top: 24px; }
-.hero-photo { padding: 6px; border: 1px solid var(--line); border-radius: 220px 220px 18px 18px; }
-.hero-photo > div { border-radius: 214px 214px 13px 13px; }
-.g-tile { border-radius: 14px; }
+.hero-photo, .portrait-frame { padding: 1.5px; border: 0; border-radius: 0; background: var(--gold); -webkit-mask: var(--arch) 0 0 / 100% 100%; mask: var(--arch) 0 0 / 100% 100%; }
+.hero-photo { aspect-ratio: 5 / 6.4; }
+.hero-photo > div, .portrait-oval { border-radius: 0; -webkit-mask: var(--arch) 0 0 / 100% 100%; mask: var(--arch) 0 0 / 100% 100%; }
+
+/* Calmer shapes: small radii instead of pills and soft blobs */
+.btn, .choice span, .db-btn, .chip, .ask-name-btn, .ask-name-form input, .ask-name-form button { border-radius: 6px; }
+.input, .facts > div, .cd-box, .pg-main .pg-text, .wish, .done-box, .g-tile, .map-box, .cal, .qr-show, .day-banner { border-radius: 8px; }
+.portrait-oval { aspect-ratio: 3 / 4.2; }

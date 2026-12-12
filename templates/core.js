@@ -98,7 +98,7 @@ const isEditor = params.get("edit") === "1";
 const isPreview = params.get("preview") === "1";   // template previews on the home page: nothing is sent or saved
 const STORE = D.storeKey || "inv_" + D.id + "_";
 const store = {
-  get(k) { try { return JSON.parse(localStorage.getItem(STORE + k)); } catch (e) { return null; } },
+  get(k) { if (isPreview) return null; try { return JSON.parse(localStorage.getItem(STORE + k)); } catch (e) { return null; } },
   set(k, v) { if (isPreview) return true; try { localStorage.setItem(STORE + k, JSON.stringify(v)); return true; } catch (e) { return false; } }
 };
 const T = window.TEMPLATE;
@@ -353,7 +353,7 @@ function pageHtml() {
         <p class="t-body t-soft sec-sub" data-i18n="wish_sub"></p>
         <form id="wishForm" class="form" onsubmit="submitWish(event)">
           <p class="as-guest hidden"></p>
-          <div class="field name-row"><label for="wishName" data-i18n="f_name"></label><input id="wishName" class="input" type="text" required maxlength="60" /></div>
+          <div class="field name-row"><label for="wishName" data-i18n="f_name"></label><input id="wishName" class="input" type="text" required maxlength="60" autocomplete="name" /></div>
           <div class="field"><label for="wishMsg" data-i18n="f_msg"></label><textarea id="wishMsg" class="input" rows="3" required maxlength="500"></textarea></div>
           <button type="submit" class="btn btn-solid btn-wide" data-i18n="btn_wish"></button>
         </form>
@@ -572,7 +572,7 @@ function renderGallery() {
     const wide = i === 0 || (i === n - 1 && (n - 1) % 2 === 1);
     return `
     <button type="button" onclick="openLightbox(${i})" style="--i:${i}" class="g-tile${wide ? " wide" : ""}">
-      <img src="${escapeHtml(photoSrc(g.key))}" onerror="dropGalleryItem('${g.key}')" loading="lazy" alt="${escapeHtml(coupleName())} — photo ${i + 1}" style="object-position:${g.pos || "center"}" />
+      <img src="${escapeHtml(photoSrc(g.key))}" onerror="dropGalleryItem('${escapeHtml(g.key)}')" loading="lazy" alt="${escapeHtml(coupleName())} — photo ${i + 1}" style="object-position:${escapeHtml(g.pos || "center")}" />
     </button>`;
   }).join("");
 }
@@ -601,7 +601,7 @@ function renderGift() {
     </div>`;
 }
 function saveQr() {
-  const ext = gift.qr.startsWith("data:image/png") || /\.png$/i.test(gift.qr) ? "png" : "jpg";
+  const ext = /\.svg$/i.test(gift.qr) ? "svg" : gift.qr.startsWith("data:image/png") || /\.png$/i.test(gift.qr) ? "png" : "jpg";
   const a = Object.assign(document.createElement("a"), { href: gift.qr, download: `KHQR-${D.id}.${ext}` });
   document.body.appendChild(a); a.click(); a.remove();
 }
@@ -634,13 +634,13 @@ function handleQrUpload(e) {
     fillGiftEditor(); saveGift();
     toast("បានដាក់ QR / QR added");
   };
-  img.onerror = () => toast("Cannot read this image file.");
+  img.onerror = () => { URL.revokeObjectURL(img.src); toast("Cannot read this image file."); };
   img.src = URL.createObjectURL(file);
 }
 
 function renderDrawer() {
   $("drawerLinks").innerHTML = SECTIONS.filter(([id]) => $(id) && !$(id).classList.contains("hidden")).map(([id, k], i) =>
-    `<button type="button" onclick="jumpTo('${id}')" class="p-2.5 rounded-xl bg-shade/25 hover:bg-shade/40 text-left text-ink">${lang === "km" ? toKhmerDigits(i + 1) : i + 1}. ${escapeHtml(t(k))}</button>`
+    `<button type="button" onclick="jumpTo('${id}')" class="p-2.5 rounded-lg bg-shade/25 hover:bg-shade/40 text-left text-ink">${lang === "km" ? toKhmerDigits(i + 1) : i + 1}. ${escapeHtml(t(k))}</button>`
   ).join("");
 }
 
@@ -664,7 +664,8 @@ function setTheme(name) {
   if (!T.themes.some((th) => th.id === name)) name = T.themes[0].id;
   theme = name;
   document.body.dataset.theme = name;
-  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.body).getPropertyValue("--bg").trim();
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.content = getComputedStyle(document.body).getPropertyValue("--bg").trim();
   document.querySelectorAll("[data-theme-btn]").forEach((b) => b.classList.toggle("is-selected", b.dataset.themeBtn === name));
   if (isEditor) store.set("theme_" + T.id, name);
 }
@@ -678,18 +679,21 @@ function toggleLanguage() {
    Cover
    ===================================================================== */
 const OPEN_MS = T.openMs || [200, 950];   // [pause after tap, cover animation]
+let gateTimers = [];
+function clearGateTimers() { gateTimers.forEach(clearTimeout); gateTimers = []; }
 function openGate() {
-  const g = $("gate");
-  if (g.classList.contains("gates-open")) return;
+  const g = $("gate"), btn = $("btnOpen");
+  if (g.classList.contains("gates-open") || btn.classList.contains("opening")) return;
   if (!music.on && !isPreview) startMusic();               // must run inside the tap for iPhone
-  $("btnOpen").classList.add("opening");
-  setTimeout(() => {
+  btn.classList.add("opening");
+  gateTimers.push(setTimeout(() => {
     g.classList.add("gates-open");
     document.body.classList.remove("gate-locked");
-    setTimeout(() => { g.classList.add("pointer-events-none", "opacity-0"); g.setAttribute("aria-hidden", "true"); showNav(true); renderDayBanner(); }, OPEN_MS[1]);
-  }, OPEN_MS[0]);
+    gateTimers.push(setTimeout(() => { g.classList.add("pointer-events-none", "opacity-0"); g.setAttribute("aria-hidden", "true"); showNav(true); renderDayBanner(); }, OPEN_MS[1]));
+  }, OPEN_MS[0]));
 }
 function replayGate() {
+  clearGateTimers();
   const g = $("gate");
   g.classList.remove("pointer-events-none", "opacity-0", "gates-open", "intro");
   $("btnOpen").classList.remove("opening");
@@ -708,7 +712,9 @@ function replayGate() {
 let lastFocus = null;
 function openModal(id) {
   lastFocus = document.activeElement;
-  const m = $(id); m.classList.remove("hidden", "closing"); m.classList.add("flex");
+  const m = $(id);
+  clearTimeout(m._closeTimer);
+  m.classList.remove("hidden", "closing"); m.classList.add("flex");
   document.body.classList.add("modal-open");
   const f = m.querySelector("button, input, textarea"); if (f) f.focus();
   if (id === "photoModal") selectPortrait(currentTarget);
@@ -716,9 +722,11 @@ function openModal(id) {
 }
 function closeModal(id) {
   const m = $(id);
+  if (m.classList.contains("hidden")) return;
   if (id === "lightbox") stopSlideshow();
   m.classList.add("closing");
-  setTimeout(() => {
+  clearTimeout(m._closeTimer);
+  m._closeTimer = setTimeout(() => {
     m.classList.add("hidden"); m.classList.remove("flex", "closing");
     if (![...document.querySelectorAll(".modal")].some((x) => !x.classList.contains("hidden"))) document.body.classList.remove("modal-open");
   }, 200);
@@ -840,6 +848,7 @@ function startMusic() {
       music.audio.volume = 0;
       const p = music.audio.play();
       if (p) p.catch((e) => {
+        cancelAnimationFrame(music.fadeRaf);
         if (music.audio.error || e.name === "NotSupportedError") onAudioFail();
         else { music.on = false; syncMusicBtn(); }   // autoplay refused: guest can tap the music button
       });
@@ -943,9 +952,7 @@ function setupLinks() {
 
 /* Live Google map: inserted only when the guest taps the map box */
 function loadMap() {
-  const box = $("mapBox");
-  box.dataset.placeholder = box.innerHTML;
-  box.innerHTML = `<iframe title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+  $("mapBox").innerHTML = `<iframe title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
     src="https://www.google.com/maps?q=${encodeURIComponent(D.mapQuery)}&output=embed"></iframe>`;
 }
 
@@ -956,6 +963,7 @@ async function shareInvitation() {
   copyText(url);
 }
 function copyText(s, msg) {
+  if (!s) return;
   (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject())
     .then(() => toast(msg || t("t_copied")))
     .catch(() => { const ta = Object.assign(document.createElement("textarea"), { value: s }); document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); toast(msg || t("t_copied")); });
@@ -1045,21 +1053,21 @@ function selectPortrait(which) {
   const p = portraits[which];
   $("pmZoom").value = p.zoom; $("pmX").value = p.x; $("pmY").value = p.y;
   $("pmAlbum").innerHTML = allPhotoKeys().map((k) =>
-    `<button type="button" onclick="pickAlbum('${k}')" class="h-14 rounded overflow-hidden border ${p.photo === k ? "border-gold border-2" : "border-line/50"}"><img src="${escapeHtml(photoSrc(k))}" alt="${k}" class="w-full h-full object-cover" onerror="this.parentElement.remove()" /></button>`
+    `<button type="button" onclick="pickAlbum('${escapeHtml(k)}')" class="h-14 rounded overflow-hidden border ${p.photo === k ? "border-gold border-2" : "border-line/50"}"><img src="${escapeHtml(photoSrc(k))}" alt="${escapeHtml(k)}" class="w-full h-full object-cover" onerror="this.parentElement.remove()" /></button>`
   ).join("");
   updateCrop(true);
   renderSlots();
 }
-function pickAlbum(k) { portraits[currentTarget].photo = k; selectPortrait(currentTarget); }
-function updateCrop() {
+function pickAlbum(k) { portraits[currentTarget].photo = k; store.set("portraits", portraits); selectPortrait(currentTarget); }
+function updateCrop(skipSave) {
   const p = portraits[currentTarget];
   p.zoom = parseFloat($("pmZoom").value); p.x = +$("pmX").value; p.y = +$("pmY").value;
   $("pmZoomVal").textContent = p.zoom.toFixed(2) + "×"; $("pmXVal").textContent = p.x + "%"; $("pmYVal").textContent = p.y + "%";
   paintPortrait($("pmPreview"), p);
   document.querySelectorAll(`img[data-portrait="${currentTarget}"]`).forEach((img) => paintPortrait(img, p));
-  store.set("portraits", portraits);
+  if (!skipSave) store.set("portraits", portraits);
 }
-function resetPortrait() { portraits[currentTarget] = { ...D.portraits[currentTarget] }; selectPortrait(currentTarget); }
+function resetPortrait() { portraits[currentTarget] = { ...D.portraits[currentTarget] }; store.set("portraits", portraits); selectPortrait(currentTarget); }
 
 /* Read an image file, shrink it so the longest side is at most `max` px, return a JPEG data URL. */
 function readScaled(file, max, done) {
@@ -1071,7 +1079,7 @@ function readScaled(file, max, done) {
     URL.revokeObjectURL(img.src);
     done(c.toDataURL("image/jpeg", 0.85));
   };
-  img.onerror = () => toast("Cannot read this image file.");
+  img.onerror = () => { URL.revokeObjectURL(img.src); toast("Cannot read this image file."); };
   img.src = URL.createObjectURL(file);
 }
 function saveUploads() {
@@ -1086,6 +1094,7 @@ function handlePortraitUpload(e) {
     uploads[key] = url;
     saveUploads();
     portraits[currentTarget] = { photo: key, zoom: 1, x: 50, y: 20 };
+    store.set("portraits", portraits);
     selectPortrait(currentTarget);
   });
 }
@@ -1115,7 +1124,8 @@ function handleSlotUpload(e) {
 
 function makeGuestLinks() {
   const base = location.href.split(/[?#]/)[0];
-  const extra = theme !== D.theme ? "&theme=" + theme : "";
+  const extra = (T.id !== D.template ? "&template=" + encodeURIComponent(T.id) : "")
+    + (theme !== D.theme ? "&theme=" + encodeURIComponent(theme) : "");
   $("glOut").value = $("glNames").value.split("\n").map((s) => s.trim()).filter(Boolean)
     .map((n) => `${n}\t${base}?to=${encodeURIComponent(n)}${extra}`).join("\n");
 }
@@ -1131,8 +1141,10 @@ function exportData() {
   });
   const js = "/* Project data — exported from the editor. Replace data.js in this project's folder with this file. */\n"
     + "window.INVITE = " + JSON.stringify(out, null, 2) + ";\n";
-  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([js], { type: "text/javascript" })), download: "data.js" });
+  const url = URL.createObjectURL(new Blob([js], { type: "text/javascript" }));
+  const a = Object.assign(document.createElement("a"), { href: url, download: "data.js" });
   document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
   toast("Exported data.js — replace the one in this project's folder.");
 }
 
@@ -1170,6 +1182,7 @@ window.addEventListener("scroll", () => {
 /* Shrink long names until they fit on one line; below the minimum size, wrap instead. */
 function fitNames() {
   document.querySelectorAll("[data-fit]").forEach((el) => {
+    if (!el.clientWidth) return;
     el.style.fontSize = ""; el.style.whiteSpace = "nowrap";
     const min = parseFloat(el.dataset.fit) || 11;
     let size = parseFloat(getComputedStyle(el).fontSize);
@@ -1191,6 +1204,7 @@ function saveMyName(e) {
   const v = $("askNameInput").value.trim().slice(0, 60);
   store.set("myname", v || null);
   guestParam = v; guestKey = guestParam || "_";
+  if (!guestParam) { $("rsvpName").value = ""; $("wishName").value = ""; }
   showNameForm(false);
   applyText();
   const n = document.querySelector("#gate .cv-name");
@@ -1210,6 +1224,9 @@ function renderDayBanner() {
   else if (now >= end && now < end + 2 * 86400e3) key = "day_after";
   const show = key && !dayBannerClosed && !document.body.classList.contains("gate-locked");
   el.classList.toggle("on", !!show);
+  const sig = key ? key + "|" + lang : "";
+  if (el.dataset.rendered === sig) return;
+  el.dataset.rendered = sig;
   if (!key) { el.innerHTML = ""; return; }
   el.innerHTML = `
     <svg class="db-lotus" viewBox="0 0 60 40" aria-hidden="true"><use href="#k-lotus" /></svg>
@@ -1221,7 +1238,8 @@ function renderDayBanner() {
 /* Timeline: the line fills and stops light up as you scroll */
 function updateTimeline() {
   const list = $("agendaList"); if (!list) return;
-  const r = list.getBoundingClientRect(), mid = window.innerHeight * 0.62;
+  const r = list.getBoundingClientRect(); if (!r.height) return;
+  const mid = window.innerHeight * 0.62;
   const p = Math.max(0, Math.min(1, (mid - r.top) / r.height));
   list.style.setProperty("--tl-p", p.toFixed(3));
   list.querySelectorAll("li").forEach((li) => {
@@ -1263,6 +1281,11 @@ function boot() {
   if (isEditor) {
     document.body.classList.add("edit-mode");
     if (!D.endpoint) $("endpointWarning").classList.remove("hidden");
+    const bar = document.querySelector("header.edit-only");
+    const syncBarH = () => bar && document.body.style.setProperty("--edit-h", bar.offsetHeight + "px");
+    syncBarH();
+    if (bar && "ResizeObserver" in window) new ResizeObserver(syncBarH).observe(bar);
+    else window.addEventListener("resize", syncBarH);
   }
   setTheme(theme);
   applyPhotos();

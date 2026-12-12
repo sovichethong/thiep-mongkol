@@ -1,25 +1,27 @@
-# Wedding e-invitations
+# Thiep Mongkol — ធៀបមង្គល
 
-Plain HTML/CSS/JS. No build step: upload the folder to any static host (GitHub Pages, Netlify, Cloudflare Pages).
+Khmer digital wedding e-invitations. Plain HTML/CSS/JS. No build step: upload the folder to any static host (GitHub Pages, Netlify, Cloudflare Pages, Vercel).
 
 ```
-index.html              Root: forwards to the live invitation (keeps ?to=Name). After the wedding set GO_TO = "home/".
+index.html              Root: forwards to the landing page (home/).
+robots.txt              Asks search engines to skip couples' invitations (invites/), except the demo.
 home/index.html         Landing page: templates with live previews, features, contact. Edit SITE (brand, links) at the bottom.
 templates/
   load.js               Picks the design for a project (data.js "template", or ?template=...)
   core.js               Everything shared: language, cover, RSVP, wishes, gift QR, music, countdown, editor, export
   shared/               common.css (layout for all designs), tw.css (editor panels)
-  lotus/ royal/ minimal/  One design each: template.js (cover + headings) and style.css (colours, look)
+  lotus/ royal/ minimal/ silk/ champa/ romduol/  One design each: template.js (cover + headings) and style.css (colours, look)
 invites/
-  kiry-lalin/           One project = one couple: index.html, data.js, img/, music.mp3
+  demo/                 Made-up couple + free Pexels photos; the landing-page previews use it.
+                        Copy it for each real couple: index.html, data.js, img/, music.mp3
 ```
 
 ## Add a new couple
 
-1. Copy `invites/kiry-lalin/` to `invites/<new-name>/`.
+1. Copy `invites/demo/` to `invites/<new-name>/`.
 2. Put their photos in `img/` and their song as `music.mp3`.
-3. Edit `data.js`: `id`, names, date, program, photos, gift, wording in `text`. Delete `storeKey` (it only keeps Kiry & Lalin's old answers).
-4. Edit the `<title>` and `og:` lines in its `index.html` (Telegram/Messenger link previews read those).
+3. Edit `data.js`: `id`, names, date, program, photos, gift, wording in `text`. Give `storeKey` a new value (e.g. `"<new-name>_"`) so guests' saved answers stay separate.
+4. Edit the `<title>` and `og:` lines in its `index.html` (Telegram/Messenger link previews read those). Keep its `noindex` line.
 5. Open `invites/<new-name>/?edit=1` to adjust photos, colours and gift QR, then **Export** and replace `data.js` with the downloaded file.
 
 ## Links
@@ -28,8 +30,8 @@ invites/
 |---|---|
 | Guest link | `invites/<name>/?to=Guest%20Name` |
 | Group link (guest types own name) | `invites/<name>/` |
-| Try another design | `&template=lotus` · `royal` · `minimal` |
-| Colour | `&theme=mocha` · `rose` · `sage` (lotus) · `crimson` · `emerald` · `ivory` (royal) · `ivory` · `noir` (minimal) |
+| Try another design | `&template=lotus` · `royal` · `minimal` · `silk` · `champa` · `romduol` |
+| Colour | `&theme=mocha` · `rose` · `sage` (lotus) · `crimson` · `emerald` · `ivory` (royal) · `ivory` · `noir` (minimal) · `jade` · `peacock` · `mulberry` (silk) · `indigo` · `dusk` (champa) · `blush` · `butter` (romduol) |
 | English first | `&lang=en` |
 | Editor (photos, colours, gift, guest-link maker, export) | `?edit=1` |
 | Preview a date | `&now=2026-11-22T15:00` |
@@ -61,3 +63,10 @@ function doGet() {
 ```
 
 Each project should use its own Sheet (its own `endpoint`).
+
+## Before publishing
+
+- Only `invites/demo/` ships with made-up data. A real couple's folder holds their photos, names, venue, account and QR: publish it only while they want guests to see it, and remove it after the wedding.
+- Keep the GitHub repository **private** if it ever holds a real couple's folder; Git history keeps deleted files. Netlify, Vercel and Cloudflare Pages can deploy from a private repository.
+- The gift section shows a sample QR (`img/sample-qr.svg`). Put a couple's real KHQR in their own folder only.
+- `.claude/` (local tool settings) is ignored by Git; do not upload it if you deploy by drag-and-drop.

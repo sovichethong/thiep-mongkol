@@ -1,0 +1,4 @@
+# Couples' invitations are private pages shared by link; the demo is public.
+User-agent: *
+Allow: /invites/demo/
+Disallow: /invites/

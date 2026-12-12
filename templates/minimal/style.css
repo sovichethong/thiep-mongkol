@@ -16,9 +16,9 @@
 
 /* Modern Khmer: Noto Serif Khmer bold for titles instead of Moul */
 .t-moul { font-family: 'Noto Serif Khmer', 'Kantumruy Pro', serif; font-weight: 700; line-height: 1.8; color: var(--ink); }
-html[lang="en"] .t-moul { font-family: 'Cormorant Garamond', serif; font-weight: 500; }
+html[lang="en"] .t-moul { font-family: var(--serif), serif; font-weight: 500; }
 .sec-title { font: 700 21px/1.8 'Noto Serif Khmer', serif; color: var(--ink); }
-html[lang="en"] .sec-title { font: 500 34px/1.15 'Cormorant Garamond', serif; letter-spacing: -.01em; }
+html[lang="en"] .sec-title { font: 500 34px/1.15 var(--serif), serif; letter-spacing: -.01em; }
 .eyebrow { font: 600 10.5px/1.4 'Kantumruy Pro', sans-serif; letter-spacing: .28em; color: var(--gold); margin-bottom: 8px; }
 .rule { display: block; width: 28px; height: 1px; margin: 14px auto 22px; background: var(--gold); }
 
@@ -55,12 +55,12 @@ footer { padding-top: 48px; border-top: 1px solid var(--line); }
 .cv-body { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 0 28px max(36px, env(safe-area-inset-bottom)); text-align: left; }
 .cv-title { font: 500 13px/1.8 'Kantumruy Pro', sans-serif; color: rgb(255 255 255 / .85); }
 html[lang="en"] .cv-title { letter-spacing: .3em; text-transform: uppercase; font-size: 11px; }
-.cv-names { margin: 6px 0 0; font: 400 56px/.98 'Cormorant Garamond', Georgia, serif; letter-spacing: -.01em; color: #fff; }
+.cv-names { margin: 6px 0 0; font: 400 56px/.98 var(--serif), Georgia, serif; letter-spacing: -.01em; color: #fff; }
 .cv-names em { font-style: italic; color: #e8d3a8; }
 #gate .cv-date { margin-top: 14px; color: rgb(255 255 255 / .8); }
 .cv-guest { margin-top: 22px; padding-top: 16px; border-top: 1px solid rgb(255 255 255 / .3); }
 .cv-guest .guest-label { font: 400 13px/1.7 'Noto Serif Khmer', 'Kantumruy Pro', serif; color: rgb(255 255 255 / .75); }
-html[lang="en"] .cv-guest .guest-label { font: italic 500 16px/1.4 'Cormorant Garamond', serif; }
+html[lang="en"] .cv-guest .guest-label { font: italic 500 16px/1.4 var(--serif), serif; }
 .cv-guest .plaque-name { color: #fff; }
 .cv-guest .ask-name { justify-content: flex-start; }
 .open-btn { margin-top: 22px; padding: 12px 22px; background: #fff; color: #1f1d1a; border: 1px solid #fff; }

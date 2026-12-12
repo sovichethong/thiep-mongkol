@@ -1,0 +1,87 @@
+/* Romduol Garden — blush paper, airy white cards, leaf-green type, illustrated romduol sprigs */
+:root { --serif: 'Fraunces', 'Cormorant Garamond'; }
+:root, [data-theme="blush"] {
+  --bg: #fbefec; --paper: #fffdfb; --paper-2: #fffaf7;
+  --ink: #3b3a2e; --ink-soft: #7a7566; --accent: #4d7a3a; --on-accent: #fdfcf6;
+  --gold: #c8857f; --line: rgb(77 122 58 / .18); --glow: #f6d3cd;
+  --tint: #fdf4f1; --field: #fff; --field-ink: #3b3a2e; --glass: rgb(255 253 251 / .86);
+  --rd-leaf: #6a9450; --rd-vein: rgb(255 255 255 / .55); --rd-stem: #7d9560; --rd-petal: #fdf3cc; --rd-petal-2: #f1d88e;
+  --gold-rgb: 77 122 58; --line-rgb: 77 122 58; --ink-rgb: 59 58 46; --inkm-rgb: 122 117 102; --shade-rgb: 200 133 127;
+}
+[data-theme="butter"] {
+  --bg: #f8f3df; --paper: #fffef9; --paper-2: #fffcf1;
+  --ink: #34392c; --ink-soft: #737361; --accent: #3f6e45; --gold: #b39446; --glow: #efe3ac; --tint: #fbf7e6;
+  --line: rgb(63 110 69 / .18); --field-ink: #34392c; --glass: rgb(255 254 249 / .86);
+  --rd-leaf: #5c8a52; --rd-stem: #74905c; --rd-petal: #fffaf0; --rd-petal-2: #f3e3b0;
+  --gold-rgb: 63 110 69; --line-rgb: 63 110 69; --ink-rgb: 52 57 44; --inkm-rgb: 115 115 97; --shade-rgb: 179 148 70;
+}
+body { background: radial-gradient(80% 45% at 100% 0%, var(--glow), transparent 70%), radial-gradient(70% 40% at 0% 65%, color-mix(in srgb, var(--glow) 55%, transparent), transparent 70%), var(--bg);
+  background-attachment: fixed; }
+
+/* Heading: twin leaves with a hanging flower, Moul title in leaf green, italic English line */
+.rd-twin { display: block; width: 84px; height: 30px; margin: 0 auto 6px; }
+.sec-title { font-size: 20px; color: var(--accent); }
+html[lang="en"] .sec-title { margin-bottom: 18px; font-size: 31px; font-weight: 400; font-style: italic; }
+.eyebrow { margin: 0 0 18px; font: italic 400 14px/1.5 var(--serif), serif; letter-spacing: .02em; text-transform: none; color: var(--gold); }
+.eyebrow:empty, html[lang="en"] .eyebrow { display: none; }
+
+/* White cards, generous radius, soft rose shadow */
+main { gap: 20px; }
+.sheet { border-radius: 26px; border: 1px solid rgb(var(--line-rgb) / .1); background: linear-gradient(180deg, var(--paper), var(--paper-2));
+  box-shadow: 0 1px 0 rgb(255 255 255 / .9) inset, 0 22px 44px -30px rgb(150 80 70 / .45); }
+.rd-corner { position: absolute; top: 8px; right: 10px; width: 66px; height: 44px; pointer-events: none; opacity: .95; }
+.rd-corner.rd-left { right: auto; left: 10px; transform: scaleX(-1); }
+.btn-solid { box-shadow: 0 10px 22px -12px var(--accent); }
+.btn-ghost { background: transparent; border-color: rgb(var(--line-rgb) / .35); }
+.facts > div, .cd-box, .pg-main .pg-text, .wish, .done-box, .map-box, .input { border-radius: 16px; }
+.facts > div, .cd-box { background: var(--tint); border-color: transparent; }
+.g-tile { border-radius: 18px; }
+.mono { font: 400 15px/1 'Moul', serif; color: var(--gold); }
+html[lang="en"] .mono { font: italic 400 24px/1 var(--serif), serif; }
+.cn-alt { font-family: var(--serif), serif; font-size: 14px; }
+.hero-names, .ft-names { font-weight: 400; }
+
+/* Hero: soft rounded photo */
+.hero { padding-top: 14px; }
+.hero-photo, .hero-photo > div { border-radius: 20px; overflow: hidden; }
+/* Portraits: tall rounded panes with a fine offset outline */
+.portrait-frame { padding: 0; border: 0; background: none; }
+.portrait-oval { aspect-ratio: 3 / 4.2; border-radius: 22px; outline: 1px solid rgb(var(--line-rgb) / .35); outline-offset: 5px; }
+.ft-angkor { opacity: .35; }
+
+/* ---------- Cover: hanging romduol branches, a rounded photo, airy dissolve ---------- */
+#gate { display: flex; align-items: center; justify-content: center; text-align: center; padding: 64px 28px 36px;
+  background: radial-gradient(90% 50% at 50% 0%, var(--glow), transparent 70%), radial-gradient(60% 40% at 100% 100%, color-mix(in srgb, var(--glow) 60%, transparent), transparent 70%), var(--paper); }
+#gate.gates-open { opacity: 0; transform: scale(1.05); }
+.rd-garland { position: absolute; top: 0; width: 196px; height: 131px; z-index: 1; transform-origin: 50% 0; animation: sway 7s ease-in-out infinite alternate; }
+.rd-gl { left: -8px; }
+.rd-gr { right: -8px; top: 34px; transform: scaleX(-1); animation-name: swayR; }
+@keyframes sway { from { rotate: 0deg; } to { rotate: 2deg; } }
+@keyframes swayR { from { rotate: 0deg; } to { rotate: -2deg; } }
+#petals .petal { color: var(--rd-petal-2); opacity: .7; }
+#petals .petal:nth-child(3n) { color: var(--glow); }
+.cv-body { position: relative; z-index: 2; width: 100%; max-width: 340px; color: var(--ink); }
+.cv-title { font-size: 18px; color: var(--accent); }
+html[lang="en"] .cv-title { font: italic 400 20px/1.4 var(--serif), serif; }
+.cv-photo { position: relative; width: 176px; height: 230px; margin: 16px auto 20px; }
+.cv-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; border-radius: 26px;
+  outline: 1px solid rgb(var(--line-rgb) / .4); outline-offset: 7px; box-shadow: 0 22px 36px -22px rgb(120 60 50 / .55); }
+.rd-tuck { position: absolute; left: -40px; bottom: -26px; width: 114px; height: 76px; transform: rotate(-8deg); }
+.cv-names { font: italic 400 40px/1.08 var(--serif), Georgia, serif; color: var(--ink); }
+.cv-names em { font-style: normal; color: var(--gold); }
+#gate .cv-date { margin-top: 10px; }
+#gate .rd-twin { width: 72px; height: 26px; margin: 12px auto 4px; }
+.guest-label { color: var(--ink-soft); }
+.plaque-name { margin-top: 2px; color: var(--accent); }
+html[lang="en"] .plaque-name { font-style: italic; font-weight: 400; }
+.open-btn { margin-top: 20px; min-width: 168px; padding: 12px 28px; font-size: 15px; animation: leafPulse 2.8s ease-in-out 2.4s infinite; }
+.open-btn.opening { transform: scale(.94); }
+@keyframes leafPulse { 0%, 100% { box-shadow: 0 10px 22px -12px var(--accent), 0 0 0 0 rgb(var(--line-rgb) / .3); } 50% { box-shadow: 0 10px 22px -12px var(--accent), 0 0 0 12px rgb(var(--line-rgb) / 0); } }
+@media (max-height: 700px) {
+  #gate { padding-top: 54px; padding-bottom: 24px; }
+  .rd-garland { width: 140px; height: 93px; } .rd-gr { top: 30px; }
+  .cv-photo { width: 132px; height: 172px; margin: 10px auto 14px; }
+  .cv-names { font-size: 33px; } #gate .rd-twin { margin: 8px auto 2px; }
+  .plaque-name { font-size: 25px; } .plaque-name.is-khmer { font-size: 19px; }
+  .open-btn { margin-top: 12px; }
+}
