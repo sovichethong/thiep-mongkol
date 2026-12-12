@@ -10,7 +10,7 @@ window.INVITE = {
   template: "lotus",           // lotus | royal | minimal | silk | champa | romduol
   theme: "mocha",              // lotus: mocha | rose | sage · royal: crimson | emerald | ivory · minimal: ivory | noir · silk: jade | peacock | mulberry · champa: indigo | dusk · romduol: blush | butter
   endpoint: "",                // Google Apps Script /exec URL (see README.md)
-  musicUrl: "",                // empty → a soft built-in chime plays instead
+  musicUrl: "music.mp3",       // empty → a soft built-in chime plays instead
 
   names: { groom: "Dara", bride: "Sophea", monogram: { km: "ដស", en: "D & S" } },
   dateShort: "22 · 11 · 2026",

@@ -684,7 +684,7 @@ function clearGateTimers() { gateTimers.forEach(clearTimeout); gateTimers = []; 
 function openGate() {
   const g = $("gate"), btn = $("btnOpen");
   if (g.classList.contains("gates-open") || btn.classList.contains("opening")) return;
-  if (!music.on && !isPreview) startMusic();               // must run inside the tap for iPhone
+  if (!music.on && !(isPreview && window.self !== window.top)) startMusic();  // must run inside the tap for iPhone; stay quiet in embedded home/ iframes
   btn.classList.add("opening");
   gateTimers.push(setTimeout(() => {
     g.classList.add("gates-open");
